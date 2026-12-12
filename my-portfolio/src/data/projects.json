@@ -1,29 +1,5 @@
 [
   {
-    "title": "DailySpend",
-    "role": "iOS Developer",
-    "details": [
-      "Developed a native iOS expense tracker using SwiftUI, SwiftData, and CloudKit, with local-first storage, background sync, and split-bill support, serving 10+ active users.",
-      "Implemented schema migrations across model versions and interactive spending analytics with custom SwiftUI charts and animations, maintaining a responsive UI.",
-      "Built bill-splitting flows for equal and itemized splits, including shared items, tax, tips, and cent-accurate allocation.",
-      "Added receipt scanning, monthly and category budgets, recurring expenses, and data export and backup features."
-    ],
-    "tech": [
-      "Swift",
-      "SwiftUI",
-      "MVVM",
-      "SwiftData",
-      "CloudKit",
-      "Swift Charts",
-      "VisionKit",
-      "Vision"
-    ],
-    "github": "https://github.com/ShadowSkeleton/DailySpend",
-    "category": "iOS Development",
-    "icon": "Wallet",
-    "summary": "Everyday spending, thoughtfully tracked."
-  },
-  {
     "title": "E-Commerce Order Management Platform",
     "role": "Software Developer",
     "category": "Backend & DevOps",
@@ -44,7 +20,11 @@
       "Tekton",
       "Behave",
       "Selenium"
-    ]
+    ],
+    "keyMetric": {
+      "value": "95%+",
+      "label": "test coverage on Codecov"
+    }
   },
   {
     "title": "MissionFlow – United Airlines Airshop Lab",
@@ -63,27 +43,12 @@
     ],
     "category": "Robotics & Web",
     "icon": "Bot",
-    "summary": "One workspace for robotic R&D missions."
-  },
-  {
-    "title": "Ryan's Ice Cream Online Ordering System",
-    "role": "Software Developer",
-    "details": [
-      "Designed and implemented an online cake-ordering platform using AppFront and Figma, improving user experience and increasing sales by 35%.",
-      "Integrated secure payment processing, inventory tracking, and order management features, reducing manual errors by 20%.",
-      "Collaborated with stakeholders to gather requirements and perform user testing, ensuring intuitive and maintainable UI design.",
-      "Delivered a robust backend supporting data-driven insights and future scalability."
-    ],
-    "tech": [
-      "AppFront",
-      "JavaScript",
-      "Figma",
-      "SQL",
-      "Payment Gateway Integration"
-    ],
-    "category": "Commerce & UX",
-    "icon": "IceCreamBowl",
-    "summary": "A simpler way to order something sweet."
+    "summary": "One workspace for robotic R&D missions.",
+    "keyMetric": {
+      "value": "75%",
+      "label": "less manual overhead"
+    },
+    "github": null
   },
   {
     "title": "NASA Renewable Energy Data Visualization",
@@ -103,7 +68,37 @@
     ],
     "category": "Data & Visualization",
     "icon": "Orbit",
-    "summary": "Making renewable energy potential visible."
+    "summary": "Making renewable energy potential visible.",
+    "keyMetric": {
+      "value": "ESIP 2023",
+      "label": "research presented"
+    },
+    "github": null
+  },
+  {
+    "title": "Ryan’s Ice Cream Online Ordering System",
+    "role": "Software Developer",
+    "details": [
+      "Designed and implemented an online cake-ordering platform using AppFront and Figma, improving user experience and increasing sales by 35%.",
+      "Integrated secure payment processing, inventory tracking, and order management features, reducing manual errors by 20%.",
+      "Collaborated with stakeholders to gather requirements and perform user testing, ensuring intuitive and maintainable UI design.",
+      "Delivered a robust backend supporting data-driven insights and future scalability."
+    ],
+    "tech": [
+      "AppFront",
+      "JavaScript",
+      "Figma",
+      "SQL",
+      "Payment Gateway Integration"
+    ],
+    "category": "Commerce & UX",
+    "icon": "IceCreamBowl",
+    "summary": "A simpler way to order something sweet.",
+    "keyMetric": {
+      "value": "+35%",
+      "label": "sales after launch"
+    },
+    "github": null
   },
   {
     "title": "RPI Foodies Dining Hall Ranking Platform",
@@ -123,6 +118,11 @@
     ],
     "category": "Community & Web",
     "icon": "Utensils",
-    "summary": "Campus dining, rated by the community."
+    "summary": "Campus dining, rated by the community.",
+    "keyMetric": {
+      "value": "Weekly",
+      "label": "community food rankings"
+    },
+    "github": null
   }
 ]

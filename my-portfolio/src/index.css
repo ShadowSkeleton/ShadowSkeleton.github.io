@@ -2,82 +2,56 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Native system typography and a single semantic palette for both appearances. */
 :root {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI Variable", system-ui, sans-serif;
     font-synthesis: none;
-    text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     color-scheme: light;
-    --page: #f5f5f5;
-    --surface: #fdfdfd;
-    --tint: #ebebeb;
-    --ink: #202020;
-    --control-ink: #202020;
-    --muted: #666666;
-    --line: rgb(29 29 31 / 10%);
-    --accent: #202020;
-    --accent-soft: #e6e6e6;
-    --action: #242424;
-    --action-ink: #fafafa;
-    --sage: #42724f;
-    --rose: #a34862;
-    --personal: #eeeeee;
-    --nav: rgb(253 253 253 / 85%);
-    --bezel: rgb(29 29 31 / 4%);
-    --highlight: rgb(255 255 255 / 85%);
-    --shadow: 0 8px 36px rgb(40 40 50 / 4%), 0 1px 3px rgb(40 40 50 / 3%);
+    --page: #fafaf9;
+    --surface: #fff;
+    --tint: #efefed;
+    --ink: #181918;
+    --body: #454846;
+    --muted: #606460;
+    --line: rgb(24 25 24 / 12%);
+    --action: var(--ink);
+    --action-ink: var(--page);
+    --accent: var(--ink);
+    --teal: #00897d;
+    --nav: rgb(255 255 255 / 90%);
+    --shadow: 0 6px 28px rgb(20 20 20 / 5%), 0 1px 4px rgb(20 20 20 / 3%);
     --ease: cubic-bezier(.22, 1, .36, 1);
-    /* Layers: content 0, navigation 10, skip link 20; dialogs use the top layer. */
-    --layer-nav: 10;
-    --layer-skip: 20;
-    color: var(--ink);
-    background: var(--page);
+    --mono: ui-monospace, "SF Mono", Menlo, monospace;
 }
 :root.dark {
     color-scheme: dark;
-    --page: #171717;
-    --surface: #202020;
-    --tint: #2b2b2b;
-    --ink: #f3f3f3;
-    --control-ink: #f3f3f3;
-    --muted: #adadad;
-    --line: rgb(245 245 247 / 11%);
-    --accent: #f3f3f3;
-    --accent-soft: #303030;
-    --action: #f3f3f3;
-    --action-ink: #202020;
-    --sage: #9fbea1;
-    --rose: #dca0b1;
-    --personal: #1c1c1c;
-    --nav: rgb(32 32 32 / 90%);
-    --bezel: rgb(245 245 247 / 5%);
-    --highlight: rgb(255 255 255 / 7%);
-    --shadow: 0 8px 36px rgb(0 0 0 / 10%), 0 1px 3px rgb(0 0 0 / 8%);
+    --page: #141514;
+    --surface: #1e201f;
+    --tint: #282b29;
+    --ink: #f5f5f3;
+    --body: #d0d2cf;
+    --muted: #acaeac;
+    --line: rgb(245 245 247 / 14%);
+    --teal: #53daca;
+    --nav: rgb(30 32 31 / 90%);
+    --shadow: 0 6px 28px rgb(0 0 0 / 16%);
 }
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 108px; overflow-anchor: none; }
-body { margin: 0; min-width: 320px; background: var(--page); color: var(--ink); }
-button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
-a { color: inherit; text-decoration: none; }
-button { font: inherit; cursor: pointer; }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
-::selection { background: var(--accent-soft); color: var(--ink); }
-h1, h2, h3, h4, p { margin: 0; }
-h1, h2, h3 { font-weight: 600; }
-img { display: block; max-width: 100%; }
-ul { margin: 0; padding: 0; list-style: none; }
+html { --nav-height: 54px; scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-height) - 1px); }
+@media (max-width: 759px) { html { --nav-height: 52px; } }
+body { background: var(--page); color: var(--ink); }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 4px; }
+button, a, summary { -webkit-tap-highlight-color: transparent; touch-action: manipulation; cursor: pointer; }
+h1, h2, h3, h4 { font-weight: 600; text-wrap: balance; }
+p, li { text-wrap: pretty; }
 svg { flex-shrink: 0; }
-@media (prefers-reduced-motion: no-preference) {
-    html.theme-transition, html.theme-transition body,
-    html.theme-transition :is(.surface-body, .site-header, .theme-track, .theme-thumb,
-        .button, .tech-badge, .brew-picker, .brew-picker button, .school-brand,
-        .project-symbol, .contact-panel, .skill-card, .cert-card, .photo-viewer) {
-        transition: color .35s var(--ease), background-color .35s var(--ease),
-            border-color .35s var(--ease), box-shadow .35s var(--ease), transform .35s var(--ease);
-    }
-}
+::selection { background: var(--ink); color: var(--page); }
+html:lang(zh-CN) { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+:lang(zh-CN) :is(h2, h3) { letter-spacing: 0; line-height: 1.4; }
+:lang(zh-CN) .detail-list li { line-height: 1.9; }
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@supports not (view-transition-name: root) {
+    body { transition: color .55s ease, background-color .55s ease; }
 }
