@@ -1,0 +1,188 @@
+{
+  "person": {
+    "name": "Jingrui Feng",
+    "alsoKnownAs": "Jackson Feng",
+    "headline": "Independent Software Developer",
+    "tagline": "I build full-stack web apps and publish my own iOS apps, including DailySpend.",
+    "status": "Open to new-grad software roles, starting 2027",
+    "location": "Jersey City, NJ",
+    "email": "jacksonfeng0130@yahoo.com",
+    "links": {
+      "website": "https://jingruifeng.dev",
+      "linkedin": "https://www.linkedin.com/in/jingrui-feng/",
+      "github": "https://github.com/shadowskeleton"
+    },
+    "resumePdf": "/jingrui_feng_resume.pdf"
+  },
+  "about": [
+    "I’m Jingrui Feng, an independent software developer based in Jersey City, NJ. I earned my B.S. in Information Technology and Web Science at Rensselaer Polytechnic Institute and am now pursuing an M.S. in Information Systems at New York University.",
+    "I build full-stack applications and native iOS apps, with a focus on clear interfaces, reliable systems, and maintainable code. My work spans personal finance, order management, and robotics workflows.",
+    "I’m interested in human-computer interaction and how technical decisions shape everyday experiences. I like turning complex workflows into tools that feel straightforward to use."
+  ],
+  "interests": [
+    "Full-stack development",
+    "Human-computer interaction"
+  ],
+  "education": [
+    {
+      "school": "New York University",
+      "unit": "Courant Institute",
+      "degree": "M.S. in Information Systems",
+      "dates": "Expected May 2027",
+      "location": "New York, NY",
+      "gpa": "3.52 / 4.00",
+      "coursework": [
+        "Data Visualization",
+        "Emerging Technology and Business",
+        "Special Topics in Computer Science",
+        "Database Systems",
+        "Operations Management",
+        "DevOps and Agile Methodologies",
+        "Real-Time and Big Data Analytics",
+        "Digital Strategy",
+        "Fundamental Algorithms",
+        "Operating Systems"
+      ]
+    },
+    {
+      "school": "Rensselaer Polytechnic Institute",
+      "degree": "B.S. in Information Technology and Web Science",
+      "dates": "Aug 2021 – May 2025",
+      "location": "Troy, NY",
+      "gpa": "3.61 / 4.00",
+      "honors": [
+        "Cum Laude"
+      ],
+      "coursework": [
+        "Data Structures",
+        "Algorithms",
+        "Operating Systems",
+        "Database Systems",
+        "Network Programming",
+        "Parallel Programming",
+        "Artificial Intelligence",
+        "Web Systems Development"
+      ]
+    }
+  ],
+  "featuredProject": {
+    "name": "DailySpend 2.0",
+    "platforms": "iOS & iPadOS",
+    "status": "Live on the App Store",
+    "tagline": "Snap it. Say it. Split it. See it.",
+    "summary": "I designed, built and shipped this expense tracker for iPhone and iPad. It handles everything from a coffee on the way to class to a dinner bill nobody wants to split by hand.",
+    "appStore": "https://apps.apple.com/us/app/dailyspend-spend-split/id6756170183",
+    "github": "https://github.com/ShadowSkeleton/DailySpend",
+    "features": [
+      {
+        "label": "Capture",
+        "title": "Scan a receipt or type a sentence",
+        "text": "“Lunch with Alex 36, split 3” logs my $12 share. I can also scan the receipt and check each line before saving."
+      },
+      {
+        "label": "Split",
+        "title": "Split the dumplings",
+        "text": "Alex and Sam shared the dumplings. Only Sam had tea. Tap who had what and the app divides tax and tip down to the cent."
+      },
+      {
+        "label": "Review",
+        "title": "Check the month so far",
+        "text": "I can see how much of my budget is left and compare spending with the same days last month."
+      }
+    ],
+    "ai": {
+      "eyebrow": "Powered by on-device AI",
+      "title": "On-device by design",
+      "text": "I used Apple’s Foundation Models and Vision to read receipts and understand entries in English or Chinese. Both run on the device.",
+      "points": [
+        "Reads every line of a receipt, and you check before saving",
+        "Works with Siri, Shortcuts and widgets",
+        "No account, no ads, no tracking"
+      ]
+    },
+    "tech": [
+      "Swift",
+      "SwiftUI",
+      "SwiftData",
+      "CloudKit",
+      "Apple Foundation Models",
+      "Vision"
+    ],
+    "media": {
+      "video": "/media/dailyspend-2-ad-720p.mp4",
+      "poster": "/media/dailyspend-2-ad-poster.jpg"
+    },
+    "details": [
+      "Built a local-first SwiftUI app for 10+ active users, with SwiftData storage and background sync through CloudKit.",
+      "Migrated data across schema versions and built interactive charts for spending trends.",
+      "Implemented equal and itemized splits, including shared items, tax, tips and cent-accurate rounding.",
+      "Added receipt scanning, recurring expenses, monthly and category budgets, export and backup."
+    ],
+    "role": "Independent iOS Developer"
+  },
+  "skills": {
+    "Languages": [
+      "Python",
+      "Java",
+      "C",
+      "C++",
+      "JavaScript",
+      "TypeScript",
+      "Swift",
+      "SQL",
+      "PHP",
+      "HTML",
+      "CSS"
+    ],
+    "Frameworks": [
+      "React",
+      "Node.js",
+      "Express",
+      "Flask",
+      "Flutter",
+      "SwiftUI"
+    ],
+    "Databases": [
+      "PostgreSQL",
+      "MongoDB",
+      "SwiftData",
+      "CloudKit"
+    ],
+    "DevOps & Tools": [
+      "Docker",
+      "Kubernetes",
+      "Tekton",
+      "GitHub Actions",
+      "CI/CD",
+      "Git",
+      "REST API"
+    ],
+    "AI & ML": [
+      "PyTorch",
+      "Transformer models",
+      "Apple Foundation Models",
+      "Vision"
+    ],
+    "Concepts": [
+      "Frontend",
+      "Backend",
+      "Full-stack",
+      "API",
+      "Object-Oriented Programming",
+      "Agile Methodology"
+    ]
+  },
+  "certifications": [
+    {
+      "issuer": "Google Cloud (Coursera)",
+      "name": "Introduction to Generative AI",
+      "issued": "Oct 2023",
+      "url": "https://www.coursera.org/account/accomplishments/verify/DPDYZCK5F797"
+    },
+    {
+      "issuer": "Microsoft",
+      "name": "Microsoft Certified: Azure AI Fundamentals",
+      "issued": "Apr 2023"
+    }
+  ]
+}

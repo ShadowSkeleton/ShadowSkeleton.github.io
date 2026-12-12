@@ -1,29 +1,16 @@
+import { ArrowUpRight } from "./Icons";
+import { certifications } from "../data/profile.json";
 import useLanguage from "../hooks/useLanguage";
-import { BadgeCheck, ArrowUpRight } from "./Icons";
-
-const certs = [
-        {
-            title: "Introduction to Generative AI",
-            org: "Google Cloud (Coursera)",
-            date: "Issued Oct 2023",
-            link: "https://www.coursera.org/account/accomplishments/verify/DPDYZCK5F797",
-        },
-        {
-            title: "Microsoft Certified: Azure AI Fundamentals",
-            org: "Microsoft",
-            date: "Issued Apr 2023",
-        },
-    ];
+import { Heading } from "./Shared";
 
 export default function Certifications() {
     const { t } = useLanguage();
-    return <section id="certifications" className="section">
-        <div className="shell">
-            <div className="section-heading"><div><p className="eyebrow">{t("Continued learning")}</p><h2>{t("Certifications")}</h2></div></div>
-            <div className="cert-grid">{certs.map(cert => <article className="cert-card surface-shell" key={cert.title}><div className="cert-body surface-body">
-                <BadgeCheck className="cert-icon" size={28} /><div><p className="eyebrow">{cert.org}</p><h3>{t(cert.title)}</h3><p className="muted">{t(cert.date)}</p>
-                {cert.link && <a className="text-link" href={cert.link} target="_blank" rel="noopener noreferrer">{t("View Credential")} <ArrowUpRight size={16} /></a>}</div>
-            </div></article>)}</div>
-        </div>
+    return <section className="shell section split" id="certifications">
+        <Heading title="Certifications" number="06" />
+        <div>{certifications.map(cert =>
+            <article className="cert" key={cert.name}>
+                <div><h3>{t(cert.name)}</h3><p>{t(cert.issuer)} · {t(cert.issued)}</p></div>
+                {cert.url && <a className="text-link" href={cert.url}>{t("View credential")} <ArrowUpRight size={16} /></a>}
+            </article>)}</div>
     </section>;
 }

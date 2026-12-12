@@ -1,45 +1,67 @@
 import { useEffect, useRef, useState } from "react";
 
-function storedTheme() {
-    try { const theme = localStorage.getItem("theme"); return theme === "dark" || theme === "light" ? theme : null; }
-    catch { return null; }
+function readTheme() {
+    try {
+        const value = localStorage.getItem("theme");
+        if (value === "light" || value === "dark") return value;
+    } catch { /* Follow the system when storage is unavailable. */ }
+    return matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
-const systemTheme = () => window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 
 export default function useTheme() {
-    const manual = useRef(storedTheme() !== null);
-    const [theme, setTheme] = useState(() => storedTheme() ?? systemTheme());
-    const appliedTheme = useRef(theme);
+    const [theme, setTheme] = useState("light");
+    const transition = useRef(null);
     useEffect(() => {
-        const root = document.documentElement;
-        const animate = appliedTheme.current !== theme && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        if (animate) root.classList.add("theme-transition");
-        root.classList.toggle("dark", theme === "dark");
-        appliedTheme.current = theme;
-        const timer = animate ? window.setTimeout(() => root.classList.remove("theme-transition"), 900) : null;
+        const media = matchMedia("(prefers-color-scheme: dark)");
+        function sync(event) {
+            if (event?.type === "storage" && event.key && event.key !== "theme") return;
+            const value = readTheme();
+            transition.current?.skipTransition();
+            transition.current = null;
+            document.documentElement.classList.toggle("dark", value === "dark");
+            setTheme(value);
+        }
+        sync();
+        media.addEventListener("change", sync);
+        window.addEventListener("storage", sync);
         return () => {
-            window.clearTimeout(timer);
-            root.classList.remove("theme-transition");
+            media.removeEventListener("change", sync);
+            window.removeEventListener("storage", sync);
+            transition.current?.skipTransition();
+            transition.current = null;
         };
-    }, [theme]);
-    useEffect(() => {
-        const media = window.matchMedia("(prefers-color-scheme: dark)");
-        const systemChange = () => { if (!manual.current) setTheme(systemTheme()); };
-        const storageChange = event => {
-            if (event.key !== "theme" && event.key !== null) return;
-            const saved = storedTheme();
-            manual.current = saved !== null;
-            setTheme(saved ?? systemTheme());
-        };
-        media.addEventListener("change", systemChange);
-        window.addEventListener("storage", storageChange);
-        return () => { media.removeEventListener("change", systemChange); window.removeEventListener("storage", storageChange); };
     }, []);
-    const toggleTheme = () => {
-        manual.current = true;
+
+    function toggleTheme() {
         const next = theme === "dark" ? "light" : "dark";
-        try { localStorage.setItem("theme", next); } catch { /* Theme still works without storage. */ }
+        const root = document.documentElement;
         setTheme(next);
-    };
+        try { localStorage.setItem("theme", next); } catch { /* In-memory preference. */ }
+
+        transition.current?.skipTransition();
+        transition.current = null;
+        const apply = () => root.classList.toggle("dark", next === "dark");
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            apply();
+        } else if (document.startViewTransition) {
+            // Only the most recent click can commit a pending snapshot.
+            const change = document.startViewTransition(() => {
+                if (transition.current === change) apply();
+            });
+            transition.current = change;
+            // A resize or a second click can cancel the snapshots. The update
+            // callback still runs, so keep the latest theme and skip the fade.
+            change.ready.catch(() => {});
+            change.finished.then(() => {
+                if (transition.current === change) transition.current = null;
+            });
+        } else {
+            apply();
+            document.querySelector("main")?.animate?.(
+                [{ filter: "blur(0)" }, { filter: "blur(3px)", offset: .32 }, { filter: "blur(0)" }],
+                { duration: 650, easing: "ease-in-out" }
+            );
+        }
+    }
     return { theme, toggleTheme };
 }

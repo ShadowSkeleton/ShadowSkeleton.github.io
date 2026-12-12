@@ -24,7 +24,8 @@ function savedLanguage() {
 }
 
 function BilingualLanguageProvider({ children }) {
-    const [language, setLanguage] = useState(savedLanguage);
+    const [language, setLanguage] = useState("en");
+    useEffect(() => setLanguage(savedLanguage()), []);
     const anchor = useRef(null);
     const changeLanguage = useCallback(next => {
         // Preserve the reader's place when translated paragraphs change height.
@@ -44,7 +45,7 @@ function BilingualLanguageProvider({ children }) {
 
     useLayoutEffect(() => {
         document.documentElement.lang = language === "zh" ? "zh-CN" : "en";
-        document.title = t("Jingrui Feng | Software Developer");
+        document.title = t("Jingrui Feng | Independent Software Developer");
         document.querySelector('meta[name="description"]')?.setAttribute("content", t("Jingrui Feng’s software development portfolio: full-stack web applications, native iOS apps, and a focus on usable, reliable systems."));
         if (anchor.current) {
             const { element, top } = anchor.current;

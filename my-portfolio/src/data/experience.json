@@ -1,26 +1,5 @@
 [
   {
-    "title": "Software Engineer Intern – Haier Group Corporation",
-    "organization": "Haier Group Corporation",
-    "location": "Qingdao, China",
-    "date": "Sep 2023 – Dec 2023",
-    "role": "Software Engineer Intern",
-    "details": [
-      "Migrated laundry touch-panel UIs from a legacy C codebase to Flutter, consolidating panel-specific implementations into a shared cross-platform build and reducing per-screen development time by 50%.",
-      "Built a reusable Flutter UI component library that standardized implementation across laundry touch-panel screens and eliminated duplicated layout work.",
-      "Enabled cross-platform deployment across Linux, Windows, and macOS and ensured hardware communication reliability through optimized Flutter plugin integration.",
-      "Worked with overseas client teams to translate requirements into UI changes and diagnose deployment issues during the Flutter migration."
-    ],
-    "tech": [
-      "C",
-      "C++",
-      "Flutter",
-      "Software Architecture",
-      "Cross-Platform Development"
-    ],
-    "employer": "haier"
-  },
-  {
     "title": "Undergraduate Teaching Assistant – Operating Systems",
     "organization": "Rensselaer Polytechnic Institute",
     "location": "Troy, NY",
@@ -77,5 +56,26 @@
       "Machine Learning"
     ],
     "employer": "cas"
+  },
+  {
+    "title": "Software Engineer Intern – Haier Group Corporation",
+    "organization": "Haier Group Corporation",
+    "location": "Qingdao, China",
+    "date": "Sep 2023 – Dec 2023",
+    "role": "Software Engineer Intern",
+    "details": [
+      "Migrated laundry touch-panel UIs from a legacy C codebase to Flutter, consolidating panel-specific implementations into a shared cross-platform build and reducing per-screen development time by 50%.",
+      "Built a reusable Flutter UI component library that standardized implementation across laundry touch-panel screens and eliminated duplicated layout work.",
+      "Enabled cross-platform deployment across Linux, Windows, and macOS and ensured hardware communication reliability through optimized Flutter plugin integration.",
+      "Worked with overseas client teams to translate requirements into UI changes and diagnose deployment issues during the Flutter migration."
+    ],
+    "tech": [
+      "C",
+      "C++",
+      "Flutter",
+      "Software Architecture",
+      "Cross-Platform Development"
+    ],
+    "employer": "haier"
   }
 ]

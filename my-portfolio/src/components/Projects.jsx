@@ -1,26 +1,28 @@
 import useLanguage from "../hooks/useLanguage";
-import { ArrowUpRight, Github, Wallet, ShoppingBag, Bot, IceCreamBowl, Orbit, Utensils } from "./Icons";
 import projects from "../data/projects.json";
-import { TechBadge } from "./Skills";
-
-const projectIcons = { Wallet, ShoppingBag, Bot, IceCreamBowl, Orbit, Utensils };
+import { Github, ArrowUpRight } from "./Icons";
+import DailySpend from "./DailySpend";
+import { Heading, Achievements, Tags } from "./Shared";
 
 export default function Projects() {
     const { t } = useLanguage();
-    return <section id="projects" className="section">
-        <div className="shell">
-            <div className="section-heading"><div><p className="eyebrow">{t("Built with purpose")}</p><h2>{t("Projects")}</h2></div><p>{t("From personal ideas to real-world systems.")}</p></div>
-            <div className="projects-grid">{projects.map(project => {
-                const Icon = projectIcons[project.icon] || Wallet;
-                return <article className="project-card surface-shell" key={project.title}><div className="surface-body project-body">
-                    <div className="project-top"><div className="project-symbol"><Icon size={24} aria-hidden="true" /></div><span>{t(project.category)}</span></div>
-                    <h3>{t(project.title)}</h3><p className="project-role">{t(project.role)}</p>
-                    <p className="project-summary">{t(project.summary)}</p>
-                    <ul className="detail-list">{project.details.map(detail => <li key={detail}>{t(detail)}</li>)}</ul>
-                    <div className="project-footer"><div className="tech-list">{project.tech.map(tech => <TechBadge key={tech} name={tech} />)}</div>
-                    {project.github && <a className="project-link" href={project.github} target="_blank" rel="noopener noreferrer" aria-label={t("{label} (opens in a new tab)", { label: `${t("View on GitHub")}: ${t(project.title)}` })}><Github size={17} />{t("View on GitHub")}<ArrowUpRight size={16} /></a>}</div>
-                </div></article>;
-            })}</div>
-        </div>
+    return <section id="projects" className="shell section">
+        <Heading title="Projects" number="04" />
+        <DailySpend />
+        <h3 className="more">{t("More projects")}</h3>
+        {projects.map(project => <article className="record split project" key={project.title}>
+            <div>
+                <p className="category">{t(project.category)}</p>
+                <h3>{t(project.title)}</h3>
+                <p className="small">{t(project.role)}</p>
+                <div className="metric"><strong>{project.keyMetric.value}</strong> {t(project.keyMetric.label)}</div>
+                {project.github && <a className="text-link" href={project.github}><Github size={18} /> GitHub <ArrowUpRight size={16} /></a>}
+            </div>
+            <div>
+                <p className="summary">{t(project.summary)}</p>
+                <Achievements items={project.details} />
+                <Tags items={project.tech} />
+            </div>
+        </article>)}
     </section>;
 }
